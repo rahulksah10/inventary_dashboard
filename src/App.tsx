@@ -1,15 +1,21 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import "./App.css";
+import { Header } from "./components/custom/Header";
+import { Sidebar } from "./components/custom/Sidebar";
+import { KnowledgeBaseList } from "@/components/screens/Features/KnowledgeBaseList";
+import { ModalProvider } from "./context/modal-context";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <div className="flex items-center justify-center h-screen bg-black">
-      <h1 className="text-4xl font-bold text-green-400">Tailwind Working ✅</h1>
-    </div>
+    <ModalProvider>
+      <div className="flex flex-col h-screen w-full overflow-hidden bg-background">
+        <Header />
+        <div className="flex flex-1 overflow-hidden">
+          <Sidebar />
+          <main className="flex-1 overflow-y-auto p-6">
+            <KnowledgeBaseList />
+          </main>
+        </div>
+      </div>
+    </ModalProvider>
   );
 }
 
